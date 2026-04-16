@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="workflow-header">
+    <h2>ML Workflow Pipeline</h2>
+    <p>Follow the steps to train your model and predict bird species</p>
+</div>
+
+<div class="stepper">
+    <div class="step completed"><div class="step-circle"><i class="fa-solid fa-check"></i></div> Upload Dataset</div>
+    <div class="step completed"><div class="step-circle"><i class="fa-solid fa-check"></i></div> Train-Test Split</div>
+    <div class="step completed"><div class="step-circle"><i class="fa-solid fa-check"></i></div> Train Model</div>
+    <div class="step active"><div class="step-circle">4</div> Predict</div>
+    <div class="step"><div class="step-circle">5</div> Results</div>
+</div>
+
+<div class="card" style="box-shadow: none; border: 1.5px solid var(--gray-light);">
+    <div class="card-body" style="padding: 3rem;">
+        
+        <div class="predict-info">
+            Simply select features about the bird you observed, and our AI will identify the species!
+        </div>
+        
+        <form method="POST" action="{{ url_for('predict') }}">
+            
+            {% for feature, meta in cat_meta.items() %}
+            <div class="form-group">
+                <label for="f_{{ loop.index }}">
+                    {% if loop.index == 1 %}
+                        <span class="form-label-icon"><i class="fa-solid fa-circle color-grad"></i></span>
+                    {% elif loop.index == 2 %}
+                        <span class="form-label-icon"><i class="fa-solid fa-ruler gray-icon"></i></span>
+                    {% elif loop.index == 3 %}
+                        <span class="form-label-icon"><i class="fa-solid fa-crow pink-icon"></i></span>
+                    {% else %}
+                        <span class="form-label-icon"><i class="fa-solid fa-leaf" style="color: var(--green-dark);"></i></span>
+                    {% endif %}
+                    {{ loop.index }}. {{ feature | replace('_', ' ') | title }}
+                </label>
+                
+                {% if meta == 'numeric' %}
+                    <input type="number" step="any" id="f_{{ loop.index }}" name="{{ feature }}" class="form-control" required placeholder="Enter {{ feature | replace('_', ' ') | lower }}...">
+                {% else %}
+                    <select id="f_{{ loop.index }}" name="{{ feature }}" class="form-control" required style="cursor: pointer;">
+                        <option value="" disabled selected>Select {{ feature | replace('_', ' ') | lower }}...</option>
+                        {% for val in meta %}
+                        <option value="{{ val }}">{{ val }}</option>
+                        {% endfor %}
+                    </select>
+                {% endif %}
+            </div>
+            {% endfor %}
+            
+            <div style="display: flex; gap: 1.5rem; margin-top: 3.5rem;">
+                <a href="{{ url_for('train') }}" class="btn" style="padding: 1rem 2rem; border: 1.5px solid var(--gray-light); color: var(--gray-text); background: white;">
+                    <i class="fa-solid fa-arrow-left"></i> Back
+                </a>
+                <button type="submit" class="btn btn-orange btn-block-wide" style="flex: 1; justify-content: center; background-color: #fce7b6; color: var(--green-dark); box-shadow: none;">
+                    <i class="fa-solid fa-magnifying-glass" style="color: var(--green-dark);"></i> Identify Bird Species!
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

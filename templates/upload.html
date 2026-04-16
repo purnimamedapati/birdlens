@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="workflow-header">
+    <h2>ML Workflow Pipeline</h2>
+    <p>Follow the steps to train your model and predict bird species</p>
+</div>
+
+<div class="stepper">
+    <div class="step active"><div class="step-circle">1</div> Upload Dataset</div>
+    <div class="step"><div class="step-circle">2</div> Train-Test Split</div>
+    <div class="step"><div class="step-circle">3</div> Train Model</div>
+    <div class="step"><div class="step-circle">4</div> Predict</div>
+    <div class="step"><div class="step-circle">5</div> Results</div>
+</div>
+
+<div class="card" style="margin: 0 auto; max-width: 800px; width: 100%;">
+    <div class="card-header-green">
+        <i class="fa-solid fa-upload"></i> Step 1: Upload Your Bird Dataset
+    </div>
+    <div class="card-body" style="padding: 2rem 4rem;">
+        <form method="POST" enctype="multipart/form-data" id="upload-form">
+            <label for="file-upload" class="upload-area" id="drop-area" style="display: block; width: 100%; box-sizing: border-box; border: 2px dashed var(--green-dark); padding: 4rem; text-align: center; border-radius: 10px; background: white; cursor: pointer; transition: all 0.3s ease;">
+                <i class="fa-solid fa-arrow-up-from-bracket upload-icon"></i>
+                <h3>Click to upload CSV file</h3>
+                <p>Drag & drop or click to browse</p>
+                <input id="file-upload" type="file" name="file" accept=".csv" required style="display: none;" />
+                <div id="file-name" class="file-name-display"></div>
+            </label>
+            
+            <div style="text-align: center; margin-top: 1.5rem;">
+                <button type="submit" class="btn btn-outline-green" id="upload-btn" style="display: none; padding: 0.8rem 2.5rem; border-color: #f5b041; color: #f5b041;">
+                    <i class="fa-solid fa-download" style="color: #f5b041;"></i> Download Sample Dataset
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Modify upload-btn to act as submit inside script.js instead since we hid it, but we can do a quick script here for auto-submit
+    document.getElementById('file-upload').addEventListener('change', function() {
+        if(this.files.length > 0) {
+            document.getElementById('upload-form').submit();
+        }
+    });
+</script>
+{% endblock %}

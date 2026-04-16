@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="workflow-header">
+    <h2>ML Workflow Pipeline</h2>
+    <p>Follow the steps to train your model and predict bird species</p>
+</div>
+
+<div class="stepper">
+    <div class="step completed"><div class="step-circle"><i class="fa-solid fa-check"></i></div> Upload Dataset</div>
+    <div class="step active"><div class="step-circle">2</div> Train-Test Split</div>
+    <div class="step"><div class="step-circle">3</div> Train Model</div>
+    <div class="step"><div class="step-circle">4</div> Predict</div>
+    <div class="step"><div class="step-circle">5</div> Results</div>
+</div>
+
+<form method="POST" action="{{ url_for('split') }}">
+    <input type="hidden" name="target" value="{{ columns[-1] }}">
+    <input type="hidden" name="test_size" value="0.20">
+    
+    <div class="split-blocks" style="max-width: 1000px; margin: 0 auto;">
+        <div class="split-block split-train">
+            <h2>80%</h2>
+            <p>Training Data</p>
+        </div>
+        <div class="split-block split-test">
+            <h2>20%</h2>
+            <p>Testing Data</p>
+        </div>
+    </div>
+    
+    <div style="max-width: 1000px; margin: 2rem auto; display: flex; gap: 1rem;">
+        <a href="{{ url_for('upload') }}" class="btn" style="padding: 1rem 2rem; border: 1.5px solid #d1d5db; color: #4b5563; background: white;">
+            <i class="fa-solid fa-arrow-left"></i> Back
+        </a>
+        <button type="submit" class="btn btn-green btn-block-wide" style="flex: 1;">
+            <i class="fa-solid fa-shuffle"></i> Split Data
+        </button>
+    </div>
+</form>
+{% endblock %}

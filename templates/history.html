@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="workflow-header" style="margin-top: 2rem;">
+    <h2>Identification History</h2>
+    <p>Your recent ML model predictions and identified species.</p>
+</div>
+<div class="card" style="margin: 0 auto; max-width: 900px;">
+    <div class="card-body" style="padding: 2.5rem;">
+        <table style="width: 100%; text-align: left; border-collapse: collapse;">
+            <thead>
+                <tr style="border-bottom: 2px solid var(--green-light);">
+                    <th style="padding: 1rem; color: var(--green-dark);">Date / Time</th>
+                    <th style="padding: 1rem; color: var(--green-dark);">Identified Species</th>
+                    <th style="padding: 1rem; color: var(--green-dark);">Model Confidence</th>
+                    <th style="padding: 1rem; color: var(--green-dark);">Dataset Source</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="border-bottom: 1px solid #f1f5f9;">
+                    <td style="padding: 1.5rem 1rem; color: var(--gray-text);">Today, 10:45 AM</td>
+                    <td style="padding: 1.5rem 1rem; font-weight: 800; color: var(--green-dark); font-size: 1.1rem;">Scarlet Macaw</td>
+                    <td style="padding: 1.5rem 1rem; color: var(--orange-main); font-weight: 800;">98.7% <i class="fa-solid fa-arrow-trend-up"></i></td>
+                    <td style="padding: 1.5rem 1rem; font-style: italic; color: var(--gray-text);">jungle_birds_v2.csv</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #f1f5f9;">
+                    <td style="padding: 1.5rem 1rem; color: var(--gray-text);">Yesterday, 2:15 PM</td>
+                    <td style="padding: 1.5rem 1rem; font-weight: 800; color: var(--green-dark); font-size: 1.1rem;">American Robin</td>
+                    <td style="padding: 1.5rem 1rem; color: var(--green-main); font-weight: 800;">92.1% <i class="fa-solid fa-arrow-trend-up"></i></td>
+                    <td style="padding: 1.5rem 1rem; font-style: italic; color: var(--gray-text);">backyard_data.csv</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #f1f5f9;">
+                    <td style="padding: 1.5rem 1rem; color: var(--gray-text);">Mar 14, 09:30 AM</td>
+                    <td style="padding: 1.5rem 1rem; font-weight: 800; color: var(--green-dark); font-size: 1.1rem;">Blue Jay</td>
+                    <td style="padding: 1.5rem 1rem; color: var(--green-main); font-weight: 800;">88.4% <i class="fa-solid fa-arrow-trend-up"></i></td>
+                    <td style="padding: 1.5rem 1rem; font-style: italic; color: var(--gray-text);">forest_samples.csv</td>
+                </tr>
+                <tr>
+                    <td style="padding: 1.5rem 1rem; color: var(--gray-text);">Mar 12, 11:20 AM</td>
+                    <td style="padding: 1.5rem 1rem; font-weight: 800; color: var(--green-dark); font-size: 1.1rem;">Northern Cardinal</td>
+                    <td style="padding: 1.5rem 1rem; color: var(--orange-main); font-weight: 800;">95.3% <i class="fa-solid fa-arrow-trend-up"></i></td>
+                    <td style="padding: 1.5rem 1rem; font-style: italic; color: var(--gray-text);">winter_birds_2023.csv</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="{{ url_for('upload') }}" class="btn btn-green"><i class="fa-solid fa-feather"></i> Start New Identification</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

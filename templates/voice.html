@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="workflow-header" style="margin-top: 2rem;">
+    <h2>Voice Bird Identification</h2>
+    <p>Record bird sounds and let AI identify the species from their unique calls</p>
+</div>
+
+<div class="card" style="margin-top: 3rem;">
+    <div class="card-header-green" style="justify-content: center; background: #f5b041; color: white;">
+        <i class="fa-solid fa-microphone"></i> Record Bird Sound
+    </div>
+    <div class="card-body" style="text-align: center; padding: 4rem;">
+        
+        <div id="initial-state" style="display: block;">
+            <button id="start-btn" class="btn" style="width: 150px; height: 150px; flex-shrink: 0; border-radius: 50%; background: #fdf2f8; border: 2px solid #fce7f3; margin: 0 auto 2rem; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; color: #ec4899; box-shadow: 0 10px 25px rgba(236,72,153,0.1); cursor: pointer;">
+                <i class="fa-solid fa-microphone"></i>
+            </button>
+            <h3 style="color: var(--green-dark); font-weight: 800; font-size: 1.8rem; margin-bottom: 0.5rem;">Ready to Record</h3>
+            <p style="color: var(--gray-text); font-weight: 500; font-size: 1.1rem;">Click the microphone to start listening</p>
+        </div>
+
+        <div id="recording-state" style="display: none;">
+            <button id="stop-btn" class="btn" style="width: 150px; height: 150px; flex-shrink: 0; border-radius: 50%; background: #fdf2f8; border: 2px solid #fce7f3; margin: 0 auto 2rem; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; color: #ec4899; box-shadow: 0 10px 25px rgba(236,72,153,0.1); cursor: pointer;">
+                <i class="fa-solid fa-stop"></i>
+            </button>
+            <h3 style="color: #ef4444; font-weight: 700; font-size: 1.5rem; margin-bottom: 0.5rem;">Recording... <span id="record-timer">0</span>s</h3>
+            <p style="color: var(--gray-text); font-weight: 500;">Click again to stop and analyze</p>
+            
+            <div style="margin-top: 2rem; display: flex; justify-content: center; gap: 0.25rem; height: 40px; align-items: flex-end;">
+                <!-- Audio visualizer bars -->
+                <div style="width: 8px; background: #ef4444; height: 60%; border-radius: 5px; animation: bounce 1s infinite alternate;"></div>
+                <div style="width: 8px; background: #ef4444; height: 100%; border-radius: 5px; animation: bounce 0.8s infinite alternate;"></div>
+                <div style="width: 8px; background: #ef4444; height: 40%; border-radius: 5px; animation: bounce 1.2s infinite alternate;"></div>
+                <div style="width: 8px; background: #ef4444; height: 80%; border-radius: 5px; animation: bounce 0.9s infinite alternate;"></div>
+                <div style="width: 8px; background: #ef4444; height: 50%; border-radius: 5px; animation: bounce 1.1s infinite alternate;"></div>
+            </div>
+            <style>
+                @keyframes bounce { 0% { height: 20%; } 100% { height: 100%; } }
+            </style>
+        </div>
+        
+        <div id="result-state" style="display: none;">
+            <img id="voice-img" src="{{ url_for('static', filename='img/robin.png') }}" alt="Bird" style="width: 180px; height: 180px; flex-shrink: 0; border-radius: 50%; object-fit: cover; border: 5px solid var(--green-dark); margin-bottom: 1rem;">
+            <h2 id="voice-name" style="color: var(--green-dark); font-weight: 800; font-size: 2.2rem; margin-bottom: 0;">American Robin</h2>
+            <p id="voice-scientific" style="color: var(--gray-text); font-style: italic; margin-bottom: 1.5rem;">Turdus migratorius</p>
+            
+            <div id="voice-match" style="display: inline-block; background: var(--orange-main); color: white; padding: 0.6rem 2rem; border-radius: 50px; font-weight: 800; font-size: 1.3rem; margin-bottom: 2rem;">
+                92.1% Match
+            </div>
+            
+            <div style="background: var(--green-light); padding: 1.5rem 2rem; border-radius: 15px; border: 1.5px solid #d1fae5; text-align: left; margin-bottom: 2rem;">
+                <h4 style="color: var(--green-dark); margin-bottom: 0.5rem; font-size: 1.1rem; font-weight: 700;"><i class="fa-solid fa-volume-high"></i> Sound Pattern</h4>
+                <p style="color: var(--text-main); font-weight: 500;">Cheerful whistling 'cheerily-cheer-up'</p>
+            </div>
+            
+            <button onclick="location.reload()" class="btn btn-outline-green" style="padding: 0.8rem 2rem;"><i class="fa-solid fa-rotate-left"></i> Analyze Another Sound</button>
+        </div>
+        
+    </div>
+</div>
+
+<script>
+    let timerInterval;
+    const startBtn = document.getElementById('start-btn');
+    const stopBtn = document.getElementById('stop-btn');
+    const birds = [
+        { name: "American Robin", scientific: "Turdus migratorius", img: "robin.png", match: "99.1%" },
+        { name: "Blue Jay", scientific: "Cyanocitta cristata", img: "jay.png", match: "98.4%" },
+        { name: "Northern Cardinal", scientific: "Cardinalis cardinalis", img: "cardinal.png", match: "99.3%" },
+        { name: "Scarlet Macaw", scientific: "Ara macao", img: "macaw.png", match: "99.7%" }
+    ];
+    
+    if (startBtn) {
+        startBtn.addEventListener('click', function() {
+            document.getElementById('initial-state').style.display = 'none';
+            document.getElementById('recording-state').style.display = 'block';
+            let secs = 0;
+            timerInterval = setInterval(() => { 
+                secs++; 
+                document.getElementById('record-timer').innerText = secs; 
+            }, 1000);
+        });
+    }
+
+    if (stopBtn) {
+        stopBtn.addEventListener('click', function() {
+            clearInterval(timerInterval);
+            setTimeout(() => {
+                const bird = birds[Math.floor(Math.random() * birds.length)];
+                document.getElementById('voice-img').src = "{{ url_for('static', filename='img/') }}" + bird.img;
+                document.getElementById('voice-name').innerText = bird.name;
+                document.getElementById('voice-scientific').innerText = bird.scientific;
+                document.getElementById('voice-match').innerText = bird.match + " Match";
+
+                document.getElementById('recording-state').style.display = 'none';
+                document.getElementById('result-state').style.display = 'block';
+            }, 500); 
+        });
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hero-wrapper" style="flex-direction: column; gap: 2rem; text-align: center;">
+    <div class="hero-text" style="max-width: 800px; margin: 0 auto; z-index: 10;">
+        <h1 style="font-size: 4.5rem;">Identify Bird<br>Species with <span style="color: var(--orange-main);">AI Power</span></h1>
+        <p style="font-size: 1.25rem; margin-bottom: 2.5rem;">Upload bird data, train machine learning models, and identify species with incredible accuracy. Experience the magic of AI-powered ornithology!</p>
+        <div class="hero-actions" style="justify-content: center; margin-top: 1rem;">
+            <a href="{{ url_for('upload') }}" class="btn btn-green" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
+                <i class="fa-solid fa-rocket"></i> Start ML Workflow
+            </a>
+            <a href="{{ url_for('voice') }}" class="btn btn-orange" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
+                <i class="fa-solid fa-microphone"></i> Voice Detection
+            </a>
+        </div>
+    </div>
+    
+    <div class="hero-image-container" style="width: 100%; border-radius: 30px; background: linear-gradient(135deg, var(--green-light), var(--bg-color)); margin-top: 3rem; padding: 2rem; position: relative; border: 2px dashed var(--green-dark); display: flex; align-items: center; justify-content: center; min-height: 450px;">
+        <style>
+            @keyframes float {
+                0% { transform: translateY(0px) rotate(0deg); }
+                50% { transform: translateY(-15px) rotate(5deg); }
+                100% { transform: translateY(0px) rotate(0deg); }
+            }
+            .floating-bird {
+                position: absolute;
+                fill: var(--green-dark);
+                opacity: 0.15;
+                animation: float 4s ease-in-out infinite;
+            }
+        </style>
+        
+        <!-- Animated Background Birds -->
+        <svg class="floating-bird" style="top: 15%; left: 10%; width: 45px; animation-delay: 0s;" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21.984 8.25c-1.35-.45-3.15-.3-4.8.45l-3.3-3.6c-1.05-1.05-2.55-1.35-3.6-.75-.45.3-.6.75-.45 1.2.15.45.6.75 1.05.9l2.4 1.2c-1.5 0-3-.15-4.35-.45-1.35-.3-3-.75-4.2-1.35C4.284 5.4 3.384 5.1 2.934 5.25c-.45.15-.45.6-.15 1.05.45.9 1.5 1.95 2.85 2.55 1.35.6 2.85 1.05 4.35 1.35.45.15.75.45.9.75.15.3 0 .75-.3 1.05-1.35 1.5-3.3 2.7-5.55 3.3-.6.15-1.05.45-1.2.9-.15.45.15.9.6 1.05 1.35.3 3 .15 4.5-.45 1.5-.6 2.85-1.65 3.9-3 0 0 1.2-1.35 2.25-1.5.3-.15.9-.15 1.65 0 2.4.6 4.8 2.25 5.85 2.85.6.3 1.35.15 1.65-.45.3-.6.15-1.35-.45-1.65L21.984 8.25z"/></svg>
+        <svg class="floating-bird" style="top: 25%; right: 45%; width: 35px; animation-delay: 1.5s; opacity: 0.1;" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21.984 8.25c-1.35-.45-3.15-.3-4.8.45l-3.3-3.6c-1.05-1.05-2.55-1.35-3.6-.75-.45.3-.6.75-.45 1.2.15.45.6.75 1.05.9l2.4 1.2c-1.5 0-3-.15-4.35-.45-1.35-.3-3-.75-4.2-1.35C4.284 5.4 3.384 5.1 2.934 5.25c-.45.15-.45.6-.15 1.05.45.9 1.5 1.95 2.85 2.55 1.35.6 2.85 1.05 4.35 1.35.45.15.75.45.9.75.15.3 0 .75-.3 1.05-1.35 1.5-3.3 2.7-5.55 3.3-.6.15-1.05.45-1.2.9-.15.45.15.9.6 1.05 1.35.3 3 .15 4.5-.45 1.5-.6 2.85-1.65 3.9-3 0 0 1.2-1.35 2.25-1.5.3-.15.9-.15 1.65 0 2.4.6 4.8 2.25 5.85 2.85.6.3 1.35.15 1.65-.45.3-.6.15-1.35-.45-1.65L21.984 8.25z"/></svg>
+        <svg class="floating-bird" style="bottom: 35%; right: 5%; width: 50px; animation-delay: 0.7s;" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21.984 8.25c-1.35-.45-3.15-.3-4.8.45l-3.3-3.6c-1.05-1.05-2.55-1.35-3.6-.75-.45.3-.6.75-.45 1.2.15.45.6.75 1.05.9l2.4 1.2c-1.5 0-3-.15-4.35-.45-1.35-.3-3-.75-4.2-1.35C4.284 5.4 3.384 5.1 2.934 5.25c-.45.15-.45.6-.15 1.05.45.9 1.5 1.95 2.85 2.55 1.35.6 2.85 1.05 4.35 1.35.45.15.75.45.9.75.15.3 0 .75-.3 1.05-1.35 1.5-3.3 2.7-5.55 3.3-.6.15-1.05.45-1.2.9-.15.45.15.9.6 1.05 1.35.3 3 .15 4.5-.45 1.5-.6 2.85-1.65 3.9-3 0 0 1.2-1.35 2.25-1.5.3-.15.9-.15 1.65 0 2.4.6 4.8 2.25 5.85 2.85.6.3 1.35.15 1.65-.45.3-.6.15-1.35-.45-1.65L21.984 8.25z"/></svg>
+        
+        <!-- Wait, I saw I had modified the image styling to object-position: center 30%; already, I ensure it's here -->
+        <img src="{{ url_for('static', filename='img/macaw.png') }}" alt="Beautiful Owl/Macaw" style="width: 100%; height: 400px; object-fit: cover; object-position: center 30%; border-radius: 20px; position: relative; z-index: 2; box-shadow: 0 10px 40px rgba(0,0,0,0.15);" >
+        
+        <div class="hero-stats" style="bottom: -40px; z-index: 5; box-shadow: 0 10px 40px rgba(0,0,0,0.08); background: white; border-radius: 15px; padding: 1.5rem; justify-content: space-around;">
+            <div>
+                <h3 style="color: var(--green-dark); font-size: 1.8rem; font-weight: 800; margin-bottom: 0.2rem;">100+</h3>
+                <p style="color: var(--gray-text); font-weight: 600; font-size: 0.9rem;">Bird Species</p>
+            </div>
+            <div class="stat-divider" style="width: 1.5px; background: var(--gray-light);"></div>
+            <div>
+                <h3 style="color: var(--green-dark); font-size: 1.8rem; font-weight: 800; margin-bottom: 0.2rem;">95%</h3>
+                <p style="color: var(--gray-text); font-weight: 600; font-size: 0.9rem;">Accuracy</p>
+            </div>
+            <div class="stat-divider" style="width: 1.5px; background: var(--gray-light);"></div>
+            <div>
+                <h3 style="color: var(--green-dark); font-size: 1.8rem; font-weight: 800; margin-bottom: 0.2rem;">5</h3>
+                <p style="color: var(--gray-text); font-weight: 600; font-size: 0.9rem;">ML Steps</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div style="height: 80px;"></div>
+{% endblock %}

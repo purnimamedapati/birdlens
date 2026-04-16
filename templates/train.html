@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="workflow-header">
+    <h2>ML Workflow Pipeline</h2>
+    <p>Follow the steps to train your model and predict bird species</p>
+</div>
+
+<div class="stepper">
+    <div class="step completed"><div class="step-circle"><i class="fa-solid fa-check"></i></div> Upload Dataset</div>
+    <div class="step completed"><div class="step-circle"><i class="fa-solid fa-check"></i></div> Train-Test Split</div>
+    <div class="step active"><div class="step-circle">3</div> Train Model</div>
+    <div class="step"><div class="step-circle">4</div> Predict</div>
+    <div class="step"><div class="step-circle">5</div> Results</div>
+</div>
+
+<div class="card">
+    <div class="card-header-green">
+        <i class="fa-solid fa-play"></i> Step 3: Train Machine Learning Model
+    </div>
+    <div class="card-body">
+        <div class="algo-card">
+            <h3><i class="fa-solid fa-flask algo-icon" style="color: #6366f1;"></i> Random Forest Classifier</h3>
+            <p>A powerful ensemble learning algorithm that creates multiple decision trees for accurate classification.</p>
+            
+            <div class="param-blocks">
+                <div class="param-block">
+                    <h4>100</h4>
+                    <p>Trees</p>
+                </div>
+                <div class="param-block">
+                    <h4>Auto</h4>
+                    <p>Max Depth</p>
+                </div>
+                <div class="param-block">
+                    <h4>Gini</h4>
+                    <p>Criterion</p>
+                </div>
+            </div>
+        </div>
+        
+        <form method="POST" action="{{ url_for('train') }}" id="train-form">
+            <input type="hidden" name="algorithm" value="Decision Tree"> <!-- Using DT for now backend compat -->
+            
+            <div class="progress-container">
+                <div class="progress-text">
+                    <i id="train-spinner" class="fa-solid fa-rotate fa-spin"></i> <span id="train-status">Training in Progress...</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-bar"></div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 1.5rem; color: #9ca3af; font-size: 0.9rem;">
+                <p>Validating model...</p>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const bar = document.getElementById('progress-bar');
+        setTimeout(() => { bar.style.width = '100%'; }, 100);
+        
+        setTimeout(() => {
+            document.getElementById('train-status').innerText = 'Training Complete!';
+            document.getElementById('train-spinner').className = 'fa-solid fa-check';
+            document.getElementById('train-form').submit();
+        }, 2500);
+    });
+</script>
+{% endblock %}

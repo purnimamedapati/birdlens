@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="workflow-header" style="margin-top: 2rem;">
+    <h2>Algorithm Accuracy Charts</h2>
+    <p>Compare different machine learning algorithms used in BirdLens for bird species identification</p>
+</div>
+
+<div class="card" style="background: var(--green-dark); color: white; margin-bottom: 2rem; border-radius: 20px;">
+    <div class="card-body" style="padding: 3rem 4rem; display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 1.5rem;">
+            <i class="fa-solid fa-bullseye" style="font-size: 3rem; color: #a7f3d0; background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 50%;"></i>
+            <div>
+                <p style="font-size: 1.2rem; font-weight: 600; margin-bottom: 0.2rem; color: white;">Best Performing Algorithm</p>
+                <h2 style="font-size: 2.2rem; font-weight: 800; color: var(--orange-main);">Random Forest Classifier</h2>
+            </div>
+        </div>
+        <div style="text-align: right;">
+            <h1 style="font-size: 4.5rem; font-weight: 800; line-height: 1; color: white; display: inline-flex; align-items: baseline;">98.5<span style="font-size: 3rem;">%</span></h1>
+            <p style="font-size: 1.1rem; font-weight: 500; color: #a7f3d0; margin-top: 0.5rem;">Accuracy Score</p>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header-green">
+        <i class="fa-solid fa-chart-simple"></i> Algorithm Accuracy Comparison
+    </div>
+    <div class="card-body" style="padding: 3rem 4rem;">
+        
+        <!-- Random Forest -->
+        <div style="margin-bottom: 3rem;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                <h4 style="font-size: 1.25rem; color: var(--text-main); font-weight: 700;">Random Forest</h4>
+                <strong style="color: var(--text-main); font-size: 1.25rem; font-weight: 800;">98.5%</strong>
+            </div>
+            <div style="background: var(--gray-light); height: 35px; border-radius: 30px; position: relative;">
+                <div style="background: var(--green-dark); width: 98.5%; height: 100%; border-radius: 30px; display: flex; align-items: center; justify-content: flex-end; padding-right: 1.5rem; color: white; font-size: 0.9rem; font-weight: 700;">
+                    <i class="fa-solid fa-circle-check" style="color: white; margin-right: 0.4rem;"></i> BEST
+                </div>
+            </div>
+            <p style="color: var(--gray-text); font-size: 1rem; font-weight: 500; margin-top: 0.75rem;">Ensemble of decision trees for robust classification</p>
+        </div>
+        
+        <!-- Decision Tree Classifier -->
+        <div style="margin-bottom: 1rem;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                <h4 style="font-size: 1.25rem; color: var(--text-main); font-weight: 700;">Decision Tree Classifier</h4>
+                <strong style="color: var(--gray-text); font-size: 1.25rem; font-weight: 800;">95.8%</strong>
+            </div>
+            <div style="background: var(--gray-light); height: 35px; border-radius: 30px;">
+                <div style="background: #a7f3d0; width: 95.8%; height: 100%; border-radius: 30px;"></div>
+            </div>
+            <p style="color: var(--gray-text); font-size: 1rem; font-weight: 500; margin-top: 0.75rem;">Predictive modeling approach using a tree-like graph of decisions</p>
+        </div>
+        
+    </div>
+</div>
+{% endblock %}

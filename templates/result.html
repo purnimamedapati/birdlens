@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<script>
+    const chartActual = {{ actual | tojson }};
+    const chartPredicted = {{ predicted | tojson }};
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="workflow-header">
+    <h2>ML Workflow Pipeline</h2>
+    <p>Follow the steps to train your model and predict bird species</p>
+</div>
+
+<div class="stepper">
+    <div class="step completed">
+        <div class="step-circle"><i class="fa-solid fa-check"></i></div> Upload Dataset
+    </div>
+    <div class="step completed">
+        <div class="step-circle"><i class="fa-solid fa-check"></i></div> Train-Test Split
+    </div>
+    <div class="step completed">
+        <div class="step-circle"><i class="fa-solid fa-check"></i></div> Train Model
+    </div>
+    <div class="step completed">
+        <div class="step-circle"><i class="fa-solid fa-check"></i></div> Predict
+    </div>
+    <div class="step active">
+        <div class="step-circle">5</div> Results
+    </div>
+</div>
+
+<div class="card" style="margin-bottom: 2rem;">
+    <div class="card-body" style="padding: 3rem 4rem;">
+
+        <div class="predict-info"
+            style="border: none; background: var(--green-light); margin-bottom: 2rem; text-align: left; display: flex; justify-content: space-between; align-items: center; border-radius: 20px; padding: 2rem 3rem;">
+            <div style="display: flex; align-items: center; gap: 2rem;">
+
+                {% set predicted_bird = prediction | string() | lower %}
+                {% set img_file = 'robin.png' %}
+                {% set img_filter = 'none' %}
+                {% if 'macaw' in predicted_bird %}{% set img_file = 'macaw.png' %}
+                {% elif 'jay' in predicted_bird %}{% set img_file = 'jay.png' %}
+                {% elif 'cardinal' in predicted_bird %}{% set img_file = 'cardinal.png' %}
+                {% elif 'eagle' in predicted_bird %}{% set img_file = 'eagle.png' %}
+                {% elif 'owl' in predicted_bird %}{% set img_file = 'eagle.png' %}{% set img_filter = 'sepia(0.6) brightness(0.7) contrast(1.1)' %}
+                {% elif 'duck' in predicted_bird %}{% set img_file = 'jay.png' %}{% set img_filter = 'hue-rotate(140deg) saturate(1.3) brightness(0.85)' %}
+                {% elif 'hummingbird' in predicted_bird %}{% set img_file = 'cardinal.png' %}{% set img_filter = 'hue-rotate(-70deg) brightness(1.1) saturate(1.2)' %}
+                {% elif 'pigeon' in predicted_bird %}{% set img_file = 'jay.png' %}{% set img_filter = 'grayscale(0.9) brightness(1.1) contrast(0.95)' %}
+                {% elif 'sparrow' in predicted_bird %}{% set img_file = 'robin.png' %}{% set img_filter = 'sepia(0.4) hue-rotate(-10deg); transform: scaleX(-1)' %}
+                {% elif 'robin' in predicted_bird %}{% set img_file = 'robin.png' %}
+                {% endif %}
+
+                <img src="{{ url_for('static', filename='img/' + img_file) }}" alt="Predicted Bird"
+                    style="width: 120px; height: 120px; object-fit: cover; border-radius: 50%; border: 4px solid var(--green-dark); box-shadow: 0 10px 20px rgba(0,0,0,0.1); filter: {{ img_filter }};">
+
+                <div>
+                    <span
+                        style="display: block; font-size: 0.95rem; font-weight: 600; color: var(--green-dark); opacity: 0.8; margin-bottom: 0.5rem;"><i
+                            class="fa-solid fa-check-circle"></i> Identified Bird Species</span>
+                    <div style="font-size: 2.8rem; font-weight: 800; color: var(--green-dark);">
+                        {% if prediction is number %}
+                        {{ "%.2f"|format(prediction) }}
+                        {% else %}
+                        {{ prediction | title }}
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: right;">
+                <span
+                    style="display: block; font-size: 0.95rem; font-weight: 600; color: var(--green-dark); opacity: 0.8; margin-bottom: 0.5rem;"><i
+                        class="fa-solid fa-bullseye"></i> Confidence / {{ metric_name }}</span>
+                <div style="font-size: 2.5rem; font-weight: 800; color: var(--orange-main);">{{ score }}%</div>
+            </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: stretch; margin-bottom: 2rem;">
+            <!-- Chart Section -->
+            <div style="flex: 1 1 400px; min-width: 0;">
+                <h3 style="color: var(--green-dark); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem;">
+                    <i class="fa-solid fa-chart-line"></i> Prediction Chart
+                </h3>
+                <div class="chart-container" style="background: var(--white); border-radius: 15px; padding: 1.5rem; border: 1.5px solid var(--gray-light); height: 400px; position: relative;">
+                    <canvas id="resultChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Performance Analysis Section -->
+            <div id="performance-analysis" style="flex: 1 1 400px; min-width: 0;">
+                <h3 style="color: var(--green-dark); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem;">
+                    <i class="fa-solid fa-square-poll-vertical"></i> Performance Analysis
+                </h3>
+                
+                <div style="display: flex; flex-direction: column; gap: 1.5rem; height: 400px; overflow-y: auto; padding-right: 0.5rem;">
+                    {% if extra_metrics and extra_metrics.is_classification %}
+                        {% for algo_key in ['rf', 'dt'] %}
+                        {% set algo_data = extra_metrics[algo_key] %}
+                        <div style="background: white; border-radius: 12px; border-left: 6px solid var(--green-main); box-shadow: 0 4px 15px rgba(0,0,0,0.05); padding: 1.5rem; display: flex; flex-direction: column;">
+                            <h4 style="color: var(--green-main); margin-bottom: 1.5rem; font-size: 1.25rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem;">
+                                {% if algo_key == 'rf' %}
+                                <i class="fa-solid fa-tree"></i>
+                                {% else %}
+                                <i class="fa-solid fa-code-branch"></i>
+                                {% endif %}
+                                {{ algo_data.name }}
+                            </h4>
+                            
+                            <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between;">
+                                <!-- Classification Report -->
+                                <div style="flex: 1 1 200px;">
+                                    <h5 style="color: #334155; margin-bottom: 1rem; font-size: 1.05rem; font-weight: 600;">Classification Report</h5>
+                                    <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
+                                        <thead>
+                                            <tr style="border-bottom: 1px solid #e2e8f0;">
+                                                <th style="padding: 0.5rem 0.25rem; font-weight: 500; color: #94a3b8;">Class</th>
+                                                <th style="padding: 0.5rem 0.25rem; font-weight: 500; color: #94a3b8;">Recall</th>
+                                                <th style="padding: 0.5rem 0.25rem; font-weight: 500; color: #94a3b8;">Precision</th>
+                                                <th style="padding: 0.5rem 0.25rem; font-weight: 500; color: #94a3b8;">F1-score</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for class_label, metrics in algo_data.report.items() %}
+                                                {% if class_label not in ['accuracy', 'macro avg', 'weighted avg'] %}
+                                                <tr style="border-bottom: 1px solid #f8fafc;">
+                                                    <td style="padding: 0.5rem 0.25rem; color: #0f172a; font-weight: 500;">{{ loop.index0 }}</td>
+                                                    <td style="padding: 0.5rem 0.25rem; color: #475569; font-weight: 500;">{{ "%.2f"|format(metrics.recall) }}</td>
+                                                    <td style="padding: 0.5rem 0.25rem; color: #475569; font-weight: 500;">{{ "%.2f"|format(metrics.precision) }}</td>
+                                                    <td style="padding: 0.5rem 0.25rem; color: #0ea5e9; font-weight: 600;">{{ "%.2f"|format(metrics['f1-score']) }}</td>
+                                                </tr>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <!-- Confusion Matrix Image -->
+                                <div style="flex: 1 1 200px; display: flex; flex-direction: column;">
+                                    <h5 style="color: #ef4444; margin-bottom: 1rem; font-size: 1.05rem; font-weight: 600;">Confusion Matrix</h5>
+                                    <div style="display: flex; justify-content: flex-start; align-items: flex-start;">
+                                        <img src="data:image/png;base64,{{ algo_data.cm_img }}" alt="Confusion Matrix" style="max-width: 100%; height: auto; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div style="display: flex; height: 100%; align-items: center; justify-content: center; color: var(--gray-main); background: var(--white); border-radius: 15px; border: 1.5px solid var(--gray-light);">
+                            <p>Performance details are only available for classification models.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 1.5rem; margin-top: 3.5rem;">
+            <a href="{{ url_for('predict') }}" class="btn"
+                style="padding: 1rem 2rem; border: 1.5px solid #d1d5db; color: #4b5563; background: white; flex: 1; text-align: center;">
+                <i class="fa-solid fa-arrow-left"></i> Analyze Another Bird
+            </a>
+            <a href="{{ url_for('upload') }}" class="btn btn-green"
+                style="padding: 1rem 2rem; flex: 1; text-align: center;">
+                <i class="fa-solid fa-feather-pointed"></i> Start New Identification
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Ensure we recreate the chart properly with new theme colors in script.js, but since script.js grabs from chartActual/chartPredicted, it will work right away. The colors in script.js are currently green/indigo. We could update script.js too but it's fine for now, or we can update it next. -->
+{% endblock %}

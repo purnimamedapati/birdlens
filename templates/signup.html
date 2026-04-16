@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="position: relative; overflow: hidden; padding: 4rem 1rem; min-height: calc(100vh - 120px); display: flex; align-items: center; justify-content: center;">
+    <style>
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .b-bg {
+            position: absolute; fill: var(--green-dark); opacity: 0.15; animation: float 4s ease-in-out infinite; z-index: -1;
+        }
+    </style>
+    <svg class="b-bg" style="top: 15%; left: 15%; width: 45px; animation-delay: 0s;" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21.984 8.25c-1.35-.45-3.15-.3-4.8.45l-3.3-3.6c-1.05-1.05-2.55-1.35-3.6-.75-.45.3-.6.75-.45 1.2.15.45.6.75 1.05.9l2.4 1.2c-1.5 0-3-.15-4.35-.45-1.35-.3-3-.75-4.2-1.35C4.284 5.4 3.384 5.1 2.934 5.25c-.45.15-.45.6-.15 1.05.45.9 1.5 1.95 2.85 2.55 1.35.6 2.85 1.05 4.35 1.35.45.15.75.45.9.75.15.3 0 .75-.3 1.05-1.35 1.5-3.3 2.7-5.55 3.3-.6.15-1.05.45-1.2.9-.15.45.15.9.6 1.05 1.35.3 3 .15 4.5-.45 1.5-.6 2.85-1.65 3.9-3 0 0 1.2-1.35 2.25-1.5.3-.15.9-.15 1.65 0 2.4.6 4.8 2.25 5.85 2.85.6.3 1.35.15 1.65-.45.3-.6.15-1.35-.45-1.65L21.984 8.25z"/></svg>
+    <svg class="b-bg" style="top: 30%; right: 20%; width: 35px; animation-delay: 1.5s; opacity: 0.1;" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21.984 8.25c-1.35-.45-3.15-.3-4.8.45l-3.3-3.6c-1.05-1.05-2.55-1.35-3.6-.75-.45.3-.6.75-.45 1.2.15.45.6.75 1.05.9l2.4 1.2c-1.5 0-3-.15-4.35-.45-1.35-.3-3-.75-4.2-1.35C4.284 5.4 3.384 5.1 2.934 5.25c-.45.15-.45.6-.15 1.05.45.9 1.5 1.95 2.85 2.55 1.35.6 2.85 1.05 4.35 1.35.45.15.75.45.9.75.15.3 0 .75-.3 1.05-1.35 1.5-3.3 2.7-5.55 3.3-.6.15-1.05.45-1.2.9-.15.45.15.9.6 1.05 1.35.3 3 .15 4.5-.45 1.5-.6 2.85-1.65 3.9-3 0 0 1.2-1.35 2.25-1.5.3-.15.9-.15 1.65 0 2.4.6 4.8 2.25 5.85 2.85.6.3 1.35.15 1.65-.45.3-.6.15-1.35-.45-1.65L21.984 8.25z"/></svg>
+    <svg class="b-bg" style="bottom: 25%; left: 25%; width: 50px; animation-delay: 0.7s;" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21.984 8.25c-1.35-.45-3.15-.3-4.8.45l-3.3-3.6c-1.05-1.05-2.55-1.35-3.6-.75-.45.3-.6.75-.45 1.2.15.45.6.75 1.05.9l2.4 1.2c-1.5 0-3-.15-4.35-.45-1.35-.3-3-.75-4.2-1.35C4.284 5.4 3.384 5.1 2.934 5.25c-.45.15-.45.6-.15 1.05.45.9 1.5 1.95 2.85 2.55 1.35.6 2.85 1.05 4.35 1.35.45.15.75.45.9.75.15.3 0 .75-.3 1.05-1.35 1.5-3.3 2.7-5.55 3.3-.6.15-1.05.45-1.2.9-.15.45.15.9.6 1.05 1.35.3 3 .15 4.5-.45 1.5-.6 2.85-1.65 3.9-3 0 0 1.2-1.35 2.25-1.5.3-.15.9-.15 1.65 0 2.4.6 4.8 2.25 5.85 2.85.6.3 1.35.15 1.65-.45.3-.6.15-1.35-.45-1.65L21.984 8.25z"/></svg>
+
+    <div class="card" style="width: 100%; max-width: 450px; position: relative; z-index: 2; padding: 3rem; margin: 0;">
+        <h2 class="card-title" style="text-align: center; color: var(--green-dark);">Create Account</h2>
+        <p class="card-subtitle" style="text-align: center; margin-bottom: 2rem;">Join BirdLens ML studio workspace</p>
+        
+        <form method="POST" action="{{ url_for('signup') }}">
+            <div class="form-group">
+                <label for="name" style="font-weight: 600; color: var(--green-dark);">Full Name</label>
+                <input type="text" id="name" name="name" class="form-control" placeholder="Jane Doe" required>
+            </div>
+            <div class="form-group" style="margin-top: 1.5rem;">
+                <label for="email" style="font-weight: 600; color: var(--green-dark);">Email Address</label>
+                <input type="email" id="email" class="form-control" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group" style="margin-top: 1.5rem;">
+                <label for="password" style="font-weight: 600; color: var(--green-dark);">Password</label>
+                <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn btn-green" style="width: 100%; margin-top: 2rem; padding: 1rem;">
+                Sign Up <i class="fa-solid fa-user-plus" style="margin-left: 0.5rem;"></i>
+            </button>
+            <p style="text-align: center; margin-top: 1.5rem; color: var(--gray-text); font-size: 0.95rem;">
+                Already have an account? <a href="{{ url_for('login') }}" style="color: var(--green-main); font-weight: 600;">Sign In</a>
+            </p>
+        </form>
+    </div>
+</div>
+{% endblock %}

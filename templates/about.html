@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="workflow-header" style="margin-top: 2rem;">
+    <h2>About BirdLens</h2>
+    <p>A machine learning powered platform for bird species identification</p>
+</div>
+
+<div class="hero-wrapper" style="align-items: center; background: var(--white); border-radius: 30px; box-shadow: 0 10px 40px rgba(0,0,0,0.05); padding: 4rem; margin-bottom: 3rem; border: 1px solid var(--gray-light); flex-direction: row; display: flex;">
+    <div style="flex: 1; padding-right: 2rem;">
+        <h2 style="font-size: 3rem; font-weight: 800; color: var(--green-dark); margin-bottom: 1.5rem; line-height: 1.2;">Discover the<br><span style="color: var(--orange-main);">World of Birds</span></h2>
+        <p style="font-size: 1.15rem; color: var(--gray-text); line-height: 1.8; font-weight: 500; margin-bottom: 2rem;">Using cutting-edge AI technology to identify and learn about bird species. Upload datasets, extract features natively, and visualize prediction boundaries with Random Forest classification.</p>
+        <div style="display: flex; gap: 1rem;">
+            <a href="{{ url_for('upload') }}" class="btn btn-green" style="padding: 1rem 2rem;"><i class="fa-solid fa-flask"></i> Try the ML Model</a>
+        </div>
+    </div>
+    <div style="flex: 1; border-radius: 20px; background: linear-gradient(135deg, #a7f3d0, #f6f9f1); padding: 4rem 2rem; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; min-height: 350px;">
+        <i class="fa-solid fa-leaf" style="font-size: 12rem; color: var(--green-dark); opacity: 0.05; position: absolute; top: -20px; right: -20px;"></i>
+        <i class="fa-solid fa-crow" style="font-size: 10rem; color: var(--orange-main); opacity: 0.1; position: absolute; bottom: -20px; left: -20px;"></i>
+        
+        <div style="background: white; border-radius: 50%; width: 200px; height: 200px; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.1); position: relative; z-index: 10;">
+             <i class="fa-solid fa-dove" style="font-size: 6rem; color: var(--green-dark);"></i>
+        </div>
+    </div>
+</div>
+
+<div class="card" style="box-shadow: none; border: 1.5px solid var(--gray-light);">
+    <div class="card-body" style="padding: 4rem 5rem;">
+        <h3 style="color: var(--green-dark); font-size: 2rem; font-weight: 800; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem;">
+            <i class="fa-regular fa-heart" style="color: #ef4444;"></i> Our Mission
+        </h3>
+        <p style="color: var(--text-main); font-size: 1.15rem; line-height: 1.8; margin-bottom: 2rem; font-weight: 500;">
+            BirdLens aims to make bird species identification accessible to everyone. Whether you are a professional ornithologist, a birdwatching enthusiast, or simply curious about the birds in your backyard, our platform provides powerful machine learning tools to help you identify and learn about different bird species.
+        </p>
+    </div>
+</div>
+{% endblock %}
